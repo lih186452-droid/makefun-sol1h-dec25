@@ -41,6 +41,8 @@ await runBars({
     }).sort((a,b) => b.drop - a.drop);
 
     if (ranked.length < 4) return [];
+    // A partial market snapshot can exaggerate the breadth of a selloff.
+    if (age > 0 && !s.hello.symbols.every(({symbol}) => prices.has(symbol))) return [];
     const signal = ranked[Math.floor(ranked.length / 2)].drop >= 900;
     if (!signal && age !== 0) return [];
 
